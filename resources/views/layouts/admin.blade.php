@@ -70,14 +70,7 @@
             </ul>
         </div>
 
-        <div class="pt-3 border-top border-secondary">
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="btn btn-outline-danger btn-sm w-100 fw-semibold">
-                    <i class="bi bi-box-arrow-left me-1"></i> Logout ({{ Auth::user()->username }})
-                </button>
-            </form>
-        </div>
+
     </aside>
 
     <!-- Main Content -->
