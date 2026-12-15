@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 // Halaman Depan Publik (Tanpa Login)
 Route::get('/', [PublicController::class, 'home'])->name('public.home');
 Route::get('/koleksi', [PublicController::class, 'koleksi'])->name('public.koleksi');
+Route::get('/koleksi/{id}', [PublicController::class, 'detail'])->name('public.detail');
 Route::get('/about', [PublicController::class, 'about'])->name('public.about');
 Route::get('/kontak', [PublicController::class, 'kontak'])->name('public.kontak');
 Route::post('/kontak', [PublicController::class, 'sendKontak'])->name('public.kontak.send');
@@ -24,4 +25,3 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::get('/koleksi/export-pdf', [KoleksiController::class, 'exportPdf'])->name('koleksi.exportPdf');
     Route::resource('koleksi', KoleksiController::class)->except(['show']);
 });
-

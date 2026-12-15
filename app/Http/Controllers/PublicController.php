@@ -42,6 +42,13 @@ class PublicController extends Controller
         return view('page.koleksi', compact('koleksi', 'kategoris', 'totalKoleksi', 'totalKategori'));
     }
 
+    public function detail($id)
+    {
+        $koleksi = KoleksiMuseum::findOrFail($id);
+
+        return view('page.detail-koleksi', compact('koleksi'));
+    }
+
     public function about()
     {
         $totalKoleksi = KoleksiMuseum::count();

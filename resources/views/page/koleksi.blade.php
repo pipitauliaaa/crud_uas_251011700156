@@ -143,58 +143,10 @@
                                         </li>
                                     </ul>
 
-                                    <button type="button"
-                                            class="btn btn-outline-dark btn-sm w-100 fw-semibold"
-                                            data-bs-toggle="modal"
-                                            data-bs-target="#detailModal{{ $item->id }}">
+                                    <a href="{{ route('public.detail', $item->id) }}"
+                                       class="btn btn-outline-dark btn-sm w-100 fw-semibold">
                                         <i class="bi bi-eye me-1"></i> Lihat Detail
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Modal Detail Koleksi -->
-                        <div class="modal fade" id="detailModal{{ $item->id }}" tabindex="-1" aria-hidden="true">
-                            <div class="modal-dialog modal-dialog-centered">
-                                <div class="modal-content border-0 rounded-4 overflow-hidden">
-                                    <div class="modal-header bg-dark text-white">
-                                        <h5 class="modal-title fw-bold">{{ $item->nama_koleksi }}</h5>
-                                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
-                                    </div>
-                                    <div class="modal-body p-4">
-                                        @if($item->gambar)
-                                            <img src="{{ asset('storage/' . $item->gambar) }}"
-                                                 class="img-fluid rounded-3 mb-3 w-100"
-                                                 style="max-height: 260px; object-fit: cover;"
-                                                 alt="{{ $item->nama_koleksi }}">
-                                        @endif
-                                        <table class="table table-sm table-borderless mb-0">
-                                            <tr>
-                                                <th class="text-muted" width="40%">ID Koleksi</th>
-                                                <td class="fw-semibold">{{ $item->id_koleksi }}</td>
-                                            </tr>
-                                            <tr>
-                                                <th class="text-muted">Nama Koleksi</th>
-                                                <td class="fw-semibold">{{ $item->nama_koleksi }}</td>
-                                            </tr>
-                                            <tr>
-                                                <th class="text-muted">Tahun</th>
-                                                <td>{{ $item->tahun }}</td>
-                                            </tr>
-                                            <tr>
-                                                <th class="text-muted">Kategori</th>
-                                                <td><span class="badge bg-primary">{{ $item->kategori }}</span></td>
-                                            </tr>
-                                            <tr>
-                                                <th class="text-muted">Asal Koleksi</th>
-                                                <td>{{ $item->asal_koleksi }}</td>
-                                            </tr>
-                                            <tr>
-                                                <th class="text-muted">Lokasi Penyimpanan</th>
-                                                <td>{{ $item->lokasi_penyimpanan }}</td>
-                                            </tr>
-                                        </table>
-                                    </div>
+                                    </a>
                                 </div>
                             </div>
                         </div>
